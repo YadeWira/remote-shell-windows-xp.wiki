@@ -19,6 +19,10 @@ Tested on: Windows XP Professional SP3 (x86, build 2600, fully updated with Lega
 
 License and credit: the code is BaseMax's, under the GNU GPL v3 (see `LICENSE`); the changes in this fork are released under the same license.
 
+## Install and supervise (Windows)
+
+`xpagent -install` registers a boot-time scheduled task that runs as SYSTEM and restarts the agent (`-supervise`), `-uninstall` removes it, and an agent can be updated through `xpctl put <exe>.new` plus `xpctl kill`. See [Installing the agent](Installing-the-agent).
+
 ## Process control (Windows)
 
 Every `exec` command starts suspended, is put in a Job Object and then resumed. A kill (the `MsgExecKill` frame, a client disconnect or `xpctl exec --timeout`) terminates the job: the shell and every process it started, including children detached with `start`, which `taskkill /T` does not reach. The job has no kill-on-close limit, so programs left running on purpose after a normal exit are not touched. If the job cannot be created the agent falls back to `taskkill /F /T`.
@@ -34,6 +38,5 @@ Windows XP Professional SP3 x86 (build 2600) fully updated with Legacy Update, o
 ## Ideas and open work
 
 - Upstream issues #12 (file permissions and secrets on Windows), #13 (per-client identity and limits) and #14 (late frames reopening closed streams).
-- Install the agent as a service or scheduled task (`xpagent -install`) with restart on failure.
 - CI that builds with Go 1.10.8 and runs `go test`, plus published release binaries.
 - `--env` for `exec`, `get` of whole directories, `xpctl wait`.

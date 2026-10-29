@@ -4,7 +4,7 @@ Notes from running the agent for real on an XP SP3 guest.
 
 ## Autostart
 
-The agent reads its data directory (certificate, token, audit log) next to the executable by default. A scheduled task running as SYSTEM at boot that calls a small batch loop works well: it restarts the agent if it dies and can swap in a newer build (`if exist C:\xpagent2.exe move /Y C:\xpagent2.exe C:\xpagent.exe`) so the agent can be updated through `xpctl put` followed by `xpctl kill`.
+Use `xpagent -install` (see [Installing the agent](Installing-the-agent)): it creates a boot-time scheduled task that runs as SYSTEM and restarts the agent if it dies, and can open the firewall. XP's `schtasks` has no `/F` for `/Create`, which the installer works around.
 
 ## Firewall
 

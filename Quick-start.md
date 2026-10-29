@@ -1,6 +1,6 @@
 # Quick start
 
-Build first (see [Building](Building)).
+Build first (see [Building](Building)). To start the agent at boot as a restarting scheduled task, see [Installing the agent](Installing-the-agent).
 
 **2. Run the agent** on the target machine, bound to an address reachable
 from the controller (never `0.0.0.0` by default; pass `-insecure-bind-all`
