@@ -39,5 +39,4 @@ xpctl get <agent-addr:port> /remote/path/file.txt ./file.txt
 xpctl sysinfo <agent-addr:port>
 ```
 
-Run `xpctl help` for a one-line-per-command summary; see **Command
-reference** below for full detail.
+Run `xpctl help` for a one-line-per-command summary; see [Command reference](Command-reference) for full detail.

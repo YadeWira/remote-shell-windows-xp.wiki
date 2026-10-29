@@ -11,7 +11,7 @@ What changed with respect to upstream:
 - **Errors are reported**: a failure to start the command goes to stderr, malformed requests return an error frame instead of running with zero values, and `get` no longer reports success after a read error.
 - **File operations**: `cp` refuses to copy a file onto itself (it used to truncate it to 0 bytes) or a directory into itself, `mv` falls back to copy and delete across drives, and a failed `put` no longer leaves a stale `.xpupload.tmp` that `--resume` would reuse.
 - **Pairing and startup**: the default data directory is next to the executable (not the current directory, which is `system32` for a service or a scheduled task), `xpagent -show-pairing` prints the fingerprint and token again, and `xpctl pair --fingerprint <sha256>` verifies the agent's certificate before the token is sent.
-- **Building the XP agent from Linux**: `build/build.sh xp` (see **Quick start**), plus Go 1.10.8 compatibility fixes (`%w` in shared code printed garbage on that toolchain).
+- **Building the XP agent from Linux**: `build/build.sh xp` (see [Building](Building)), plus Go 1.10.8 compatibility fixes (`%w` in shared code printed garbage on that toolchain).
 
 Not fixed yet (upstream issues #12, #13 and #14): file permissions are not enforced on Windows (the private key, token and audit log are readable by local users), there is no per-client identity or connection limit, and a late frame can reopen a closed stream. Pairing grants full control of the machine, like SSH: use it on trusted networks only.
 
