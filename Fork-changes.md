@@ -13,7 +13,7 @@ What changed with respect to upstream:
 - **Pairing and startup**: the default data directory is next to the executable (not the current directory, which is `system32` for a service or a scheduled task), `xpagent -show-pairing` prints the fingerprint and token again, and `xpctl pair --fingerprint <sha256>` verifies the agent's certificate before the token is sent.
 - **Building the XP agent from Linux**: `build/build.sh xp` (see [Building](Building)), plus Go 1.10.8 compatibility fixes (`%w` in shared code printed garbage on that toolchain).
 
-Not fixed yet (upstream issues #12, #13 and #14): file permissions are not enforced on Windows (the private key, token and audit log are readable by local users), there is no per-client identity or connection limit, and a late frame can reopen a closed stream. Pairing grants full control of the machine, like SSH: use it on trusted networks only.
+Security hardening (upstream issues #12, #13 and #14): restricted ACLs on the secrets on Windows, audit log with client names, redaction and rotation, connection and request limits, and a sturdier multiplexer. See [Security](Security). Pairing still grants full control of the machine, like SSH: use it on trusted networks only.
 
 Tested on: Windows XP Professional SP3 (x86, build 2600, fully updated with Legacy Update), driven from Debian 13 with the fork `xpctl`. Windows 7 and newer, Linux and the other targets are built from the same code but were not retested on real machines by this fork.
 
@@ -37,6 +37,6 @@ Windows XP Professional SP3 x86 (build 2600) fully updated with Legacy Update, o
 
 ## Ideas and open work
 
-- Upstream issues #12 (file permissions and secrets on Windows), #13 (per-client identity and limits) and #14 (late frames reopening closed streams).
+- Per-controller credentials and token revocation (all controllers share one token today).
 - CI that builds with Go 1.10.8 and runs `go test`, plus published release binaries.
 - `--env` for `exec`, `get` of whole directories, `xpctl wait`.

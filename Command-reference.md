@@ -1,5 +1,7 @@
 # Command reference
 
+The controller announces itself to the agent as `$XPCTL_NAME` (or `user@host`); the agent writes that name in its audit log.
+
 Every command's first argument is `<addr:port>`, the agent to talk to
 (must already be paired via `xpctl pair`, see above). Flags can appear
 anywhere after the address.

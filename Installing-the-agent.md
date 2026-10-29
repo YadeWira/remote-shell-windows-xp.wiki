@@ -10,6 +10,7 @@ Run it as Administrator from the final location of the executable (for example `
 
 - It creates a scheduled task named `xpagent` that starts at boot as SYSTEM and runs `xpagent -supervise` with the same `-listen` and `-data`.
 - `-firewall-from` is optional: it opens the agent's TCP port for those addresses (`netsh advfirewall` on Vista and later, `netsh firewall` on XP and 2003). On XP the addresses use the `172.17.0.0/255.255.0.0` form. When the guest is behind NAT the connection arrives from the gateway address, so list the gateway's network.
+- `-max-conns`, `-max-preauth`, `-max-streams`, `-audit-max-mb` and `-audit-full` given to `-install` are stored in the task and passed to the agent (see [Security](Security)).
 - `-no-start` creates the task without starting it now. Without it the task is started at once; if another agent already holds the port, the new one keeps retrying until the port is free.
 - `-data` defaults to `xpagent-data` next to the executable. The certificate, token, `audit.log` and `agent.log` live there. Run `xpagent -show-pairing -data <dir>` to print the fingerprint and token again.
 
